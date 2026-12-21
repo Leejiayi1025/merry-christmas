@@ -4,8 +4,8 @@
  *
  *   npm run deploy
  *
- * 它做了四件事：
- *   1. 用 /merry-christmas/ 作为路径前缀构建线上版本（dist）
+* 它做了四件事：
+ *   1. 用 /merry-christmas/ 作为路径前缀构建线上版本（输出到 dist-pages/，不影响本机的 dist/）
  *   2. 确保 GitHub 上有名为 merry-christmas 的公开仓库
  *   3. 把 dist 推送到仓库的 gh-pages 分支
  *   4. 打开 GitHub Pages（如果还没打开），并等链接可以访问
@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = process.env.GITHUB_REPO || 'merry-christmas';
-const DIST = path.join(ROOT, 'dist');
+const DIST = path.join(ROOT, 'dist-pages');
 
 function runGh(args, { inherit = false } = {}) {
   return execFileSync('gh', args, {
@@ -88,7 +88,7 @@ try {
 } catch {
   fail('构建失败，请查看上面的报错信息。');
 }
-if (!fs.existsSync(path.join(DIST, 'index.html'))) fail('构建完成但没有找到 dist/index.html。');
+if (!fs.existsSync(path.join(DIST, 'index.html'))) fail('构建完成但没有找到 dist-pages/index.html。');
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
 // 4. 把 dist 推到 gh-pages 分支

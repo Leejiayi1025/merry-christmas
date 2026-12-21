@@ -7,3 +7,5 @@ dist-ssr
 /personal.json
 /public/personal/
 /personal*.json
+/dist-pages
+/礼物二维码*.png

@@ -1,7 +1,8 @@
 import { readdir, readFile, writeFile, unlink, stat } from 'node:fs/promises';
 import path from 'node:path';
 
-const assetsDir = path.resolve('dist/assets');
+// 默认清理 dist/ 里的字体；也可以传入别的构建目录，例如：node scripts/clean-fonts.mjs dist-pages
+const assetsDir = path.join(path.resolve(process.argv[2] || 'dist'), 'assets');
 const files = await readdir(assetsDir);
 let removed = 0;
 let saved = 0;
