@@ -2,7 +2,7 @@
 /**
  * 零依赖本地预览服务器：在电脑上、或让同一 Wi-Fi 下的手机打开已经构建好的礼物网站。
  *
- *   node serve.mjs                        # http://localhost:4173
+ *   node serve.mjs                        # http://localhost:1225
  *   node serve.mjs --open                 # 同时自动打开浏览器
  *   node serve.mjs --port 5000            # 换一个端口
  *   node serve.mjs --dist other --prefix /merry-christmas/
@@ -25,7 +25,7 @@ function argValue(name, fallback) {
   return next && !next.startsWith('--') ? next : fallback;
 }
 
-const startPort = Number(argValue('--port', process.env.PORT || 4173)) || 4173;
+const startPort = Number(argValue('--port', process.env.PORT || 1225)) || 1225;
 const distDir = path.resolve(ROOT, argValue('--dist', 'dist'));
 let prefix = argValue('--prefix', '/');
 if (!prefix.startsWith('/')) prefix = `/${prefix}`;

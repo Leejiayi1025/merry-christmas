@@ -24,8 +24,8 @@
 | 场景 | 做法 |
 | --- | --- |
 | 发给男朋友（推荐） | 直接发线上链接 <https://leejiayi1025.github.io/merry-christmas/>。微信里如果打开不顺畅，点右上角「…」→ 在浏览器打开；iPhone Safari 可「添加到主屏幕」当 App 用，安卓 Chrome 可「安装应用」。 |
-| 在本机预览 | 双击项目文件夹里的 **`启动礼物.cmd`**，会自动打开 `http://localhost:4173`（需要电脑装了 Node.js）。 |
-| 手机连同一个 Wi-Fi 打开本机版 | 双击 `启动礼物.cmd` 后，窗口里会显示 `http://192.168.x.x:4173`，在手机浏览器输入这个地址即可。 |
+| 在本机预览 | 双击项目文件夹里的 **`启动礼物.cmd`**，会自动打开 `http://localhost:1225`（需要电脑装了 Node.js）。 |
+| 手机连同一个 Wi-Fi 打开本机版 | 双击 `启动礼物.cmd` 后，窗口里会显示 `http://192.168.x.x:1225`，在手机浏览器输入这个地址即可。 |
 
 > 小提示：微信内置浏览器对自动播放声音和 PWA 支持有限，第一次点「拆开礼物」本身就是解锁声音的手势；想体验最完整，用系统浏览器打开。
 
@@ -60,8 +60,8 @@ npm run personalize -- --reset         # 恢复默认通用内容（插画版）
 npm install          # 安装依赖
 npm run dev          # 本地开发（http://localhost:5173）
 npm run build        # 构建本机版到 dist/（资源根路径 /）
-npm run preview      # 预览本机构建（http://localhost:4173）
-npm start            # 零依赖静态服务器预览 dist（= node serve.mjs --open）
+npm run preview      # 预览本机构建（vite preview：http://localhost:4173，端口被占用时会自动换一个）
+npm start            # 零依赖静态服务器预览 dist（= node serve.mjs --open，默认 http://localhost:1225）
 npm run build:pages  # 构建 GitHub Pages 版（资源前缀 /merry-christmas/）
 npm run deploy       # 一键构建并发布到 GitHub Pages（需要 git + gh 已登录）
 ```
