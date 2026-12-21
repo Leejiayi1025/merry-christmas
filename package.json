@@ -1,0 +1,37 @@
+{
+  "name": "merry-christmas-gift",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build && node scripts/clean-fonts.mjs",
+    "build:pages": "tsc -b && vite build --base=/merry-christmas/ && node scripts/clean-fonts.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "start": "node serve.mjs --open",
+    "personalize": "node scripts/personalize.mjs",
+    "deploy": "node scripts/deploy-pages.mjs",
+    "qa:home": "node scripts/qa-home.mjs",
+    "qa:flow": "node scripts/qa-flow.mjs",
+    "qa:edge": "node scripts/qa-edge.mjs",
+    "qa:responsive": "node scripts/qa-responsive.mjs",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dm-serif-display": "^5.2.6",
+    "@fontsource/manrope": "^5.2.6",
+    "@fontsource/noto-serif-sc": "^5.2.8",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "playwright-core": "^1.56.0",
+    "sharp": "^0.34.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0",
+    "vite-plugin-pwa": "^1.2.0"
+  }
+}
